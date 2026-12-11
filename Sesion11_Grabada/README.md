@@ -1,0 +1,3 @@
+````bash
+git clone URL_DEL_REPOSITORIO_CAMPUS_SINERGIA
+````
