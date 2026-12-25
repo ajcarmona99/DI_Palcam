@@ -26,3 +26,10 @@ def validar_producto(nombre, precio, stock):
         raise ValueError("El stock no puede ser negativo")
 
     return nombre, precio, stock
+
+def calcular_valor_stock(precio, stock):
+    _, precio, stock = validar_producto(
+        "Producto", precio, stock
+    )
+    return precio * stock
+

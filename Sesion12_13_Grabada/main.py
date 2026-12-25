@@ -5,6 +5,8 @@ from PySide6.QtWidgets import QMainWindow, QApplication, QWidget, QVBoxLayout, Q
 from logica import validar_producto
 from componentes import BotonPersonalizado
 import database
+from informes import exportar_csv
+from ventana_informes import VentanaInformes
 
 class VentanaPrincipal(QMainWindow): # Permite crear una ventana principal con menús y barras de herramientas
     def __init__(self):
@@ -193,6 +195,10 @@ class VentanaPrincipal(QMainWindow): # Permite crear una ventana principal con m
         menu_productos = barra_menu.addMenu("Productos")
         menu_ayuda = barra_menu.addMenu("Ayuda")
 
+        accion_exportar = QAction("Exportar CSV", self)
+        accion_exportar.triggered.connect(exportar_csv)
+        menu_archivo.addAction(accion_exportar)
+
         accion_salir = QAction("Salir", self)
         accion_salir.setShortcut("Ctrl+Q")
         accion_salir.triggered.connect(self.close)
@@ -217,6 +223,17 @@ class VentanaPrincipal(QMainWindow): # Permite crear una ventana principal con m
             self.mostar_ayuda
         )
         menu_ayuda.addAction(accion_acerca)
+
+        menu_informes = barra_menu.addMenu("Informes")
+        accion_informe = QAction("Ver informe", self)
+        accion_informe.triggered.connect(
+            self.abrir_informe
+        )
+        menu_informes.addAction(accion_informe)
+
+    def abrir_informe(self):
+        ventana = VentanaInformes()
+        ventana.exec()
 
     def mostar_ayuda(self):
         QMessageBox.information(
